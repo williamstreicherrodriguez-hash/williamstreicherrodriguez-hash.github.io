@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>William Streicher Rodríguez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, professional, friendly — a personal profile for a support agent
+   IDEA: a survey map of the route from Trujillo to customers in the U.S.
+   PICTURE: contour map with a magenta route, two pins and two chat bubbles (Hola / Hi)
+   COLOUR and TYPE: sea blue, land cream, contour brown, magenta route; Overpass 800 + Overpass
+   LAYOUT: full-bleed map band, text in a legend-like panel, then simple sections */
+:root{color-scheme:light dark;
+--sea:light-dark(#bfe3ee,#0d1c24);--land:light-dark(#fbfbf2,#16303b);--contour:light-dark(#a8551b,#c9874f);
+--ink:light-dark(#13242e,#e8f1f4);--muted:light-dark(#4a5d68,#a9bec7);--route:light-dark(#d6127e,#ff5bb0);
+--panel:light-dark(#fbfbf2,#12262f);--line:light-dark(#d9d6c6,#264552)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--land);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:24px;margin-bottom:14px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.hero{background:var(--sea);position:relative;overflow:hidden}
+.wrap{max-width:1240px;margin:0 auto}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.legend{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:clamp(20px,3vw,32px);box-shadow:0 10px 30px rgb(0 0 0/.08)}
+.role{font-size:19px;font-weight:600;color:var(--contour);margin:10px 0 16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px;padding:0;list-style:none}
+.tags li{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;background:var(--route);color:#fff;font-weight:600;text-decoration:none}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.mail{display:block;margin-top:10px;font-size:15px;color:var(--muted);overflow-wrap:anywhere}
+.fig{position:relative;min-height:360px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{border-top:2px solid var(--ink);padding-top:14px}
+.card h3{margin:0 0 8px;font-size:18px}
+.card ul{margin:0;padding-left:18px}
+.card li{margin-bottom:4px}
+.note{color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+button{font:inherit;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+@media(max-width:600px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.fig{min-height:260px;order:-1}}
+@media(prefers-reduced-motion:no-preference){.route{stroke-dasharray:8 8;animation:dash 2.4s linear infinite}@keyframes dash{to{stroke-dashoffset:-32}}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="legend">
+      <h1>William Streicher Rodríguez</h1>
+      <div class="role">Bilingual Customer Support · English &amp; Spanish</div>
+      <p>U.S.-educated customer support professional based in Trujillo, Peru. I help customers by phone, chat, email and tickets with clear, friendly and fast answers in English or Spanish.</p>
+      <ul class="tags">
+        <li>Phone support</li><li>Live chat</li><li>Email &amp; tickets</li><li>Remote · U.S. time zones</li>
+      </ul>
+      <a class="btn" href="mailto:williamstreicherrodriguez@gmail.com">Contact me</a>
+      <span class="mail">williamstreicherrodriguez@gmail.com</span>
+    </div>
+
+    <div class="fig" aria-label="Map showing a route from Trujillo, Peru to customers in the United States">
+      <svg viewBox="0 0 520 420" preserveAspectRatio="xMidYMid meet" role="img">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="var(--land)"/><stop offset="1" stop-color="var(--sea)" stop-opacity=".35"/>
+          </linearGradient>
+        </defs>
+        <!-- North landmass -->
+        <path d="M60 40 C140 10 300 20 360 60 C400 90 380 140 320 160 C270 176 230 150 190 170 C150 190 90 170 70 130 C50 100 40 60 60 40Z" fill="url(#lg)" stroke="var(--contour)" stroke-width="2"/>
+        <path d="M100 60 C170 40 280 46 330 76 C356 94 340 126 300 138 C250 150 200 132 160 148 C120 160 92 140 86 112 C80 90 84 70 100 60Z" fill="none" stroke="var(--contour)" stroke-opacity=".5"/>
+        <path d="M150 82 C200 70 270 78 300 96 C310 110 290 120 260 122 C220 126 180 118 160 124 C140 120 136 96 150 82Z" fill="none" stroke="var(--contour)" stroke-opacity=".35"/>
+        <!-- South landmass -->
+        <path d="M250 220 C300 200 360 210 380 250 C400 300 360 360 320 400 C300 418 280 410 276 380 C270 340 240 310 236 270 C232 245 236 228 250 220Z" fill="url(#lg)" stroke="var(--contour)" stroke-width="2"/>
+        <path d="M262 240 C300 228 346 236 360 264 C370 300 344 340 318 370 C302 380 294 360 292 340 C288 312 266 292 260 268 C256 254 254 246 262 240Z" fill="none" stroke="var(--contour)" stroke-opacity=".5"/>
+        <!-- Route -->
+        <path class="route" d="M262 290 C190 260 170 200 230 120" fill="none" stroke="var(--route)" stroke-width="3" stroke-linecap="round"/>
+        <!-- Pins -->
+        <g transform="translate(262 290)">
+          <ellipse cx="0" cy="4" rx="9" ry="3" fill="#000" opacity=".2"/>
+          <circle r="8" fill="var(--route)"/><circle r="3" fill="#fff"/>
+        </g>
+        <g transform="translate(230 120)">
+          <ellipse cx="0" cy="4" rx="9" ry="3" fill="#000" opacity=".2"/>
+          <circle r="8" fill="var(--ink)"/><circle r="3" fill="var(--land)"/>
+        </g>
+        <text x="276" y="308" font-size="14" font-weight="600" fill="var(--ink)">Trujillo, PE</text>
+        <text x="244" y="112" font-size="14" font-weight="600" fill="var(--ink)">U.S. customers</text>
+        <!-- Chat bubbles -->
+        <g transform="translate(330 170)">
+          <rect width="92" height="44" rx="12" fill="var(--panel)" stroke="var(--line)"/>
+          <path d="M18 44 L12 58 L32 44Z" fill="var(--panel)"/>
+          <text x="46" y="28" text-anchor="middle" font-size="18" font-weight="800" fill="var(--route)">Hola!</text>
+        </g>
+        <g transform="translate(70 200)">
+          <rect width="92" height="44" rx="12" fill="var(--panel)" stroke="var(--line)"/>
+          <path d="M74 44 L80 58 L60 44Z" fill="var(--panel)"/>
+          <text x="46" y="28" text-anchor="middle" font-size="18" font-weight="800" fill="var(--ink)">Hi!</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band">
+    <div class="wrap">
+      <h2>What I bring</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Languages</h3>
+          <ul><li>English: advanced, U.S. high school graduate</li><li>Spanish: native</li></ul>
+        </div>
+        <div class="card">
+          <h3>Phone support</h3>
+          <ul><li>Active listening and a clear, friendly voice</li><li>Calm de-escalation of upset customers</li><li>Accurate notes during every call</li></ul>
+        </div>
+        <div class="card">
+          <h3>Chat, email &amp; tickets</h3>
+          <ul><li>Concise, empathetic written replies</li><li>Handling several chats at once</li><li>Prioritizing tickets and meeting SLAs</li></ul>
+        </div>
+        <div class="card">
+          <h3>Tools</h3>
+          <ul><li>Zendesk, Freshdesk, HubSpot</li><li>Google Workspace, Microsoft Office</li><li>Slack, Zoom</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="background:var(--sea)">
+    <div class="wrap">
+      <h2>Availability</h2>
+      <p>Open to full-time remote roles in customer support, chat and ticket-based support, and bilingual call center positions. Available in U.S. time zones (EST, CST, PST), including evenings and weekends, from a quiet home workspace with reliable internet.</p>
+      <p class="note">Currently completing customer service certifications with Freshworks (Freshdesk), HubSpot Academy and Zendesk training.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <strong>William Streicher Rodríguez</strong><br>
+      <span class="note">Trujillo, Peru · williamstreicherrodriguez@gmail.com</span>
+    </div>
+    <button id="copy" type="button">Copy email</button>
+  </div>
+</footer>
+
+<script>
+{
+  const b = document.getElementById('copy');
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('williamstreicherrodriguez@gmail.com'); b.textContent = 'Copied!'; }
+    catch (e) { b.textContent = 'Select the email above'; }
+    setTimeout(() => { b.textContent = 'Copy email'; }, 2000);
+  });
+}
+</script>
+</body>
+</html>
